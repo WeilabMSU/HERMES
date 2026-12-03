@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERMES – Persistent Spectral Graph Software</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">WeiLab@UGA</a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#documentation">Usage</a>
+      <a href="#downloads">Download</a>
+      <a href="#publication">Publication</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="intro">
+    <h1>HERMES</h1>
+    <p class="subtitle">Persistent Spectral Graph Software</p>
+    <p class="lead">HERMES provides simultaneous topological data analysis (persistent Betti numbers) and geometric data analysis (persistent eigenvalues) through persistent spectral graph theory, with implementations for both alpha complex and Vietoris–Rips complex.</p>
+    <div class="intro-links">
+      <a href="#downloads">Download</a>
+      <a href="https://github.com/wangru25/HERMES" target="_blank" rel="noopener">GitHub</a>
+      <a href="#publication">Publication</a>
+      <a href="#documentation">Usage Guide</a>
+    </div>
+  </div>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <div class="feature-grid">
+      <div>
+        <h3>Persistent Spectral Theory</h3>
+        <p>Unifies topological (Betti numbers) and geometric (eigenvalue) analysis in a single persistent framework.</p>
+      </div>
+      <div>
+        <h3>Dual Complex Support</h3>
+        <p>Supports both alpha complex and Vietoris–Rips complex filtrations, compatible with Ripser, Gudhi, and Diode conventions.</p>
+      </div>
+      <div>
+        <h3>Multi-Order Laplacians</h3>
+        <p>Computes spectra of 0th-, 1st-, and 2nd-order persistent Laplacians across the full filtration range.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentation">
+    <h2>Requirements</h2>
+    <ul>
+      <li>cmake 3.1 or higher</li>
+      <li>gcc 7.5.0</li>
+      <li>GNU Make 4.1</li>
+      <li>MATLAB</li>
+      <li><a href="https://www.cgal.org/" target="_blank" rel="noopener">CGAL</a> 4.14</li>
+    </ul>
+
+    <h2>Installation</h2>
+    <p>Clone from the development repository:</p>
+    <div class="code-block">
+      <pre><code id="cmd-clone">git clone https://github.com/wangru25/HERMES.git</code></pre>
+      <button class="copy-btn" data-copy="cmd-clone">Copy</button>
+    </div>
+    <p>Or <a href="downloads/HERMES-main.zip" download>download the zip package</a> directly.</p>
+
+    <h2>Build</h2>
+    <div class="code-block">
+      <pre><code id="cmd-build">mkdir build
+cd build
+cmake ..
+make</code></pre>
+      <button class="copy-btn" data-copy="cmd-build">Copy</button>
+    </div>
+
+    <h2>Running HERMES</h2>
+    <p>The general command syntax is:</p>
+    <div class="code-block">
+      <pre><code id="cmd-run">./Snapshot InputData Filtration Num P Complex</code></pre>
+      <button class="copy-btn" data-copy="cmd-run">Copy</button>
+    </div>
+
+    <div class="table-scroll">
+      <table class="param-table">
+        <thead>
+          <tr><th>Argument</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>InputData</code></td><td>Point cloud data file</td></tr>
+          <tr><td><code>Filtration</code></td><td>Filtration parameters file. For alpha complex: input is radius²; for Vietoris–Rips: input is 2×radius (matches Ripser/Gudhi/Diode)</td></tr>
+          <tr><td><code>Num</code></td><td>Number of eigenvalues to calculate</td></tr>
+          <tr><td><code>P</code></td><td>Persistent value — the increment of radius per step</td></tr>
+          <tr><td><code>Complex</code></td><td>Complex type: <code>r</code> for Vietoris–Rips, omit for alpha complex</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Vietoris–Rips complex example</h3>
+    <div class="code-block">
+      <pre><code id="cmd-rips">cd examples
+./../build/Snapshot Test_C60.xyz filtration.txt 100 0.5 r</code></pre>
+      <button class="copy-btn" data-copy="cmd-rips">Copy</button>
+    </div>
+
+    <h3>Alpha complex example</h3>
+    <div class="code-block">
+      <pre><code id="cmd-alpha">cd examples
+./../build/Snapshot Test_C60.xyz filtration.txt 100 0.5</code></pre>
+      <button class="copy-btn" data-copy="cmd-alpha">Copy</button>
+    </div>
+
+    <h2>Output Files</h2>
+    <p>Results are written to the <code>examples/</code> directory:</p>
+    <ul>
+      <li><code>snapshots_vertex.txt</code> — Spectra of the 0th-order persistent Laplacian. Each line contains harmonic or non-harmonic eigenvalues at a specific filtration value.</li>
+      <li><code>snapshots_edge.txt</code> — Spectra of the 1st-order persistent Laplacian. Each line contains harmonic or non-harmonic eigenvalues at a specific filtration value.</li>
+      <li><code>snapshots_facet.txt</code> — Spectra of the 2nd-order persistent Laplacian. Each line contains harmonic or non-harmonic eigenvalues at a specific filtration value.</li>
+    </ul>
+  </section>
+
+  <section id="downloads">
+    <h2>Download</h2>
+    <ul class="download-list">
+      <li>
+        <a href="downloads/HERMES-main.zip" download>HERMES-main.zip</a>
+        <span>Source package with examples</span>
+      </li>
+      <li>
+        <a href="https://github.com/wangru25/HERMES" target="_blank" rel="noopener">GitHub repository</a>
+        <span>Development version</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="publication">
+    <h2>Publication</h2>
+    <ol class="refs">
+      <li>
+        <span class="title">HERMES: Persistent spectral graph software</span><br>
+        R. Wang, R. Zhao, E. Ribando-Gros, J. Chen, Y. Tong, and G.-W. Wei.
+        <em>Foundations of Data Science</em>, 2021.
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2012.11065" target="_blank" rel="noopener">View preprint (arXiv:2012.11065)</a>
+        </div>
+      </li>
+      <li>
+        <span class="title">Persistent spectral graph</span><br>
+        R. Wang, D. D. Nguyen, and G.-W. Wei.
+        <em>International Journal for Numerical Methods in Biomedical Engineering</em>, e3376, 2020.
+        <div class="pub-links">
+          <a href="https://users.math.msu.edu/users/weig/paper/p243.pdf" target="_blank" rel="noopener">View publication (PDF)</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">HERMES &nbsp;·&nbsp; Wei Lab</div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const el = document.getElementById(button.dataset.copy);
+    if (!el) return;
+    try { await navigator.clipboard.writeText(el.textContent); button.textContent = 'Copied'; }
+    catch (_) { button.textContent = 'Select to copy'; }
+    setTimeout(() => button.textContent = 'Copy', 1800);
+  });
+});
+</script>
+</body>
+</html>
